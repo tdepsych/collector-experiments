@@ -1,5 +1,5 @@
 item,phasetype,survey,max_time,text,notes,shuffle_1,shuffle_2,task_title,task_body_text,trial_progress,weight,
-0,offline,,user,,,off,off,Study Offline!,"We're sorry but the study is currently offline as the University is conducting a major upgrade to the database used to store the experimental data.<br><br>The update is expected to take all day, with the experiment unlikely to be available before 6pm.<br>Please try again after then. We shall update this message if the upgrade takes longer than expected.",,0,
+0,offline,,user,,,off,off,Data Collection Finished,"Thanks for your interest in the study. Data has now been collected from all the participants we are ethically cleared to test. As a result, we are no longer able to test new participants in this study.<br><br>While we appreciate this might be disappointing, fear not, we have another study launching on SONA next week (worth more credits), so please keep an eye for it!",,,
 0,intro_static,,user,Welcome,no_mobile,off,off,,,,,
 0,tp_headphones,,user,,,off,off,,,,,
 0,tp_distraction,,user,,,off,off,,,,,
