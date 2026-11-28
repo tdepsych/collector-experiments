@@ -6,71 +6,295 @@
 ]
 ---development---
 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
+<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/apple_mobile.css">
+<link rel="stylesheet" href="../../collector-experiments/User/Assets/Fonts/fonts.css">
+<script src="../../collector-experiments/User/Assets/Global/js/detect_fullscreen.js"></script>
+
 <style>
-  #container {
-  text-align: center;
-  padding-top: 3%!important;
+  * {
+    box-sizing: border-box;
   }
+
+  html, body {
+    display: block;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    font-family: Roboto-Light !important;
+  }
+
+  #container {
+    overflow-y: hidden;
+    overflow-x: hidden;
+    height: auto !important;
+    max-height: none !important;
+    width: min(96%, 980px) !important;
+    margin: 0 auto;
+    padding: 48px 14px 36px;
+    font-size: clamp(14px, 2.2vw, 18px);
+    line-height: 1.65;
+    font-family: Roboto-Light !important;
+    text-align: center;
+  }
+
+  #container,
+  #container * {
+    max-width: 100%;
+  }
+
+  #container b,
+  #container strong {
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    font-weight: normal;
+  }
+
+  #container em,
+  #container i {
+    font-style: italic;
+  }
+
+  #uorLogo {
+    display: block;
+    margin: 0 auto 16px;
+    width: clamp(180px, 50vw, 320px);
+    height: auto;
+  }
+
+  h5 {
+    font-size: clamp(18px, 2.8vw, 24px);
+    margin: 10px 0 14px;
+    text-align: center;
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    font-weight: normal;
+  }
+
+  .minor {
+    font-size: clamp(12px, 1.9vw, 14px);
+    line-height: 1.5;
+    font-family: Roboto-Light !important;
+  }
+
+  .study-title {
+    color: red;
+    font-family: 'Montserrat-Black', sans-serif;
+    font-weight: normal;
+    letter-spacing: 0.2px;
+  }
+
+  .soft-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    margin: 16px 0;
+    width: 100%;
+  }
+
   #endButton {
-    margin-top: 30px;
-    margin-bottom: 30px;
+    margin: 20px auto;
+    color: #FFF;
+    background-color: #006599;
+    border-color: #006599;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+    padding: .55rem 1rem;
+    font-size: clamp(14px, 2vw, 16px);
+    border-radius: .25rem;
+    min-height: 44px;
+    display: inline-block;
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    white-space: normal;
+  }
+
+  #endButton:hover {
+    background-color: #275fda;
+  }
+
+  a {
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  @media (max-width: 768px) {
+    #container {
+      width: 96% !important;
+      padding: 48px 12px 28px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    #endButton {
+      min-width: 110px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #container {
+      width: 98% !important;
+      padding: 48px 10px 24px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    h5 {
+      font-size: 18px;
+    }
+
+    .minor {
+      font-size: 12px;
+    }
+
+    #uorLogo {
+      width: 65vw;
+    }
+
+    #endButton {
+      padding: .55rem .85rem;
+      font-size: 14px;
+      width: 100%;
+      max-width: 320px;
+    }
+  }
+
+  /* ----------------------- */
+  /* Contact Details Styling */
+  /* ----------------------- */
+
+  .contact-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+
+  .contact-table td {
+    padding: 4px 10px 4px 0;
+    vertical-align: top;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-table a {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* Mobile fix */
+  @media (max-width: 600px) {
+    .contact-table,
+    .contact-table tbody,
+    .contact-table tr,
+    .contact-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .contact-table tr {
+      margin-bottom: 12px;
+    }
+
+    .contact-table td {
+      padding: 2px 0;
+    }
   }
 </style>
+
 <body>
   <button id="zoomOut" tabindex="-1"></button>
   <button id="zoomIn" tabindex="-1"></button>
+
   <div id="container">
     <img id="uorLogo" src="../../collector-experiments/User/Assets/Global/img/uor.svg" />
     <br>
     School of Psychology and Clinical Language Sciences,<br>Whitenights, Reading, RG6 6AL
     <br/>
-    <hr>
-    <span style="color:red;"> 
-      <b>Study: {{text}}</b>
-    </span>
-    <hr>
+    <div class="soft-divider"></div>
+    <span class="study-title"><b>{{text}}</b></span>
+    <div class="soft-divider"></div>
+    <br>
     <h5><b>DEBRIEF SHEET</b></h5>
-    Supervisors: Prof. Philip Beaman (c.p.beaman@reading.ac.uk - 0118 378 7637) & Dr Rich Harrison (rich.harrison@reading.ac.uk)<br/>
-    Experimenter: Chris Dobson (c.g.dobson@pgr.reading.ac.uk)
-    <br/><br/>
-    <b>Thank your for taking part in our study</b>
+    <br>
+
+    <table class="contact-table">
+      <tr>
+        <td><strong>Supervisors</strong></td>
+      </tr>
+      <tr>
+        <td>
+          Prof. Philip Beaman<br>
+          Dr Rich Harrison
+        </td>
+        <td>
+          <a href="mailto:c.p.beaman@reading.ac.uk">c.p.beaman@reading.ac.uk</a><br>
+          <a href="mailto:rich.harrison@reading.ac.uk">rich.harrison@reading.ac.uk</a>
+        </td>
+        <td>0118 378 7637</td>
+      </tr>
+      <tr>
+        <td><strong>Experimenter</strong></td>
+      </tr>
+      <tr>
+        <td>
+          Chris Dobson
+        </td>
+        <td>
+          <a href="mailto:c.g.dobson@pgr.reading.ac.uk">c.g.dobson@pgr.reading.ac.uk</a>
+        </td>
+        <td></td>
+      </tr>
+    </table>
+
     <br/>
-   This study was investigating how people perceive swearwords across several different scales and how this may be influenced by our individual differences. The reason for this was to update an extend an American study, conducted over 15 years ago (Janschewitz, 2008). The original study by Janschewitz had been conducted on the West coast of America, using a sample of 80 US college students, who rated 120 American English focused swearwords as part of a much larger study. As a result, while the results published from that study were a good guide to how people perceive swearwords, full generalisability of the results to British English speakers was not possible due to the differences in what is/isn’t considered a swearword across the two languages. For example, a swearword like “fanny” translates very differently in British English, compared to American English while other swearwords that are considered offensive/taboo in America may not even register in Britain and vice-versa. However, there is a lot of overlap in the words considered ‘swearwords’ between the two language bases and, therefore, beyond looking at how the participants within our sample have rated each word we have selected/tested, we are also interested to see whether the correlations between rating scales originally reported by Janschewitz still hold both in direction and strength.
-   <br/><br/>
-   You also completed a single item, self-report question regarding how religious you are. This matches a question originally included by Janschewitz, however, we added the single item, self-report question regarding how out of control you feel when vocalising a swearword in response to pain/frustration. This is because previous research has shown that there is a sex split in how out of control males and females feel when swearing and we are interested to see whether this holds for swearing within a specific context where people often swear out loud, as the original finding was just based on people’s general perception of swearing in day-to-day life. Further to this, we added the questionnaires measuring your trait anger, verbal aggressiveness and the ‘Big Five’ personality traits of openness, conscientiousness, extraversion, agreeableness, and neuroticism. These were included as research exists suggesting that these traits may directly impact whether someone is likely to vocalise a swearword and we are interested in seeing whether the personality traits also change how people perceive different swearwords and/or which swearwords they would be more likely to self-vocalise when in pain/frustration.
+    <b>Thank you for taking part in our study</b>
+    <br/><br>
+    This study was investigating how people perceive, and use, swear words, and how this may be influenced by our individual differences. The reason for this was to update an extend an American study, conducted nearly 20 years ago (Janschewitz, 2008). The original study by Janschewitz had been conducted on the West coast of America, using a sample of 80 US college students, who rated 120 American English focused swear words as part of a much larger study. As a result, while the results published from that study were a good guide to how people perceive swear words, full generalisability of the results to people outside of America was not possible due to the linguistic differences in what is/isn't considered a swear word across different parts of the world. For example, a swearword like "fanny" translates very differently in British English, compared to American English
     <br/><br/>
-    <b>SONA Credits/Amazon Gift Card Draw</b><br>
-    If you are a University of Reading Student completing this study for SONA credit, please ensure that you click the button below, which will return you to SONA and automatically award your credit. If for any reason that doesn’t happen, however, please email the experimenter – Christopher Dobson (c.g.dobson@pgr.reading.ac.uk) who will manually award your credit.
+    You also completed a single item, self-report question regarding how religious you are. This matches a question originally included by Janschewitz, however, we added the single item, self-report question regarding how out of control you feel when vocalising a swearword in response to pain/frustration. This is because previous research has shown that there is a sex split in how out of control males and females feel when swearing and we are interested to see whether this holds for swearing within a specific context where people often swear out loud, as the original finding was just based on people's general perception of swearing in day-to-day life. Further to this, we added the questionnaires measuring your trait anger, verbal aggressiveness and the 'Big Five' personality traits of openness, conscientiousness, extraversion, agreeableness, and neuroticism. These were included as research exists suggesting that these traits may directly impact whether someone is likely to vocalise a swear word and we are interested in seeing whether the personality traits also change how people perceive different swearwords and/or which swearwords they would be more likely to self-vocalise when in pain/frustration.
+    <br/><br/>
+
+    <b>SONA Credit</b><br>
+    You will receive 1 SONA credit for completing this study. Please click
+    <b>Finish Study &amp; Collect Credit</b> below to continue to the credit page,
+    then use the button on that page to return to SONA and receive your credit.
+    If you have any problems collecting your credit, please email Chris Dobson at
+    <a href="mailto:c.g.dobson@pgr.reading.ac.uk">c.g.dobson@pgr.reading.ac.uk</a>
+    so your credit can be awarded manually.
     <br><br>
-    If you were not completing the study for SONA credit, you will be automatically entered into a draw to win a £75 Amazon gift voucher. The draw will be made at the start of October and the winners emailed by the experimenter.
-    <br><br>
+
     <b>Reminder: What will happen to my data/how will it be protected?</b><br>
-    Your data will be kept anonymous, confidential, and securely stored, with only your anonymous ID identifying it. The final dataset collected from this study will be preserved and made available in anonymised form, so that data can be re-used by others. Your individual consent form will be kept for 5 years after the completion of this study. Finally, if you agreed to be contacted about future studies whilst consenting to take part, you may remove this agreement at any point in the future by emailing Prof. Phil Beaman – c.p.beaman@reading.ac.uk. 
+    Your data will be kept anonymous, confidential, and securely stored, with only your anonymous ID identifying it. The final dataset collected from this study will be preserved and made available in anonymised form, so that data can be re-used by others. Your individual consent form will be kept for 5 years after the completion of this study. Finally, if you agreed to be contacted about future studies whilst consenting to take part, you may remove this agreement at any point in the future by emailing Prof. Phil Beaman - c.p.beaman@reading.ac.uk.
     <br><br>
+
     <i>This study was reviewed by the School Research Ethics Committee and given a favourable ethical opinion for conduct 2024-014-PB; expiry date: 17/09/2027).</i>
     <br/><br/>
+
     Once again, thank you for your participation.
     <br/><br/>
+
     <b>Prof. Philip Beaman, Dr Rich Harrison, and Chris Dobson</b>
-    <hr>
-    <span class ="minor">
-      Please click the following links if you  wish to download the <a href="../../collector-experiments/User/Assets/Jans/information_sheet.pdf" download="Participant Information Sheet">participant information sheet <span id="pdfImg"></span></a> or the study <a href="../../collector-experiments/User/Assets/Jans/debrief_sheet.pdf" download="Study Debrief Sheet">debrief sheet <span id="pdfImg"></span></a>
+
+    <div class="soft-divider"></div>
+    <span class="minor">
+      Please click the following links if you wish to download the <a href="../../collector-experiments/User/Assets/Jans/information_sheet.pdf" download="Participant Information Sheet">participant information sheet <span id="pdfImg"></span></a> or the <a href="../../collector-experiments/User/Assets/Jans/debrief_sheet.pdf" download="Participant Debrief Sheet">participant debrief sheet <span id="pdfImg"></span></a>
     </span>
-    <hr>
-  <div>
-  <button class="btn btn-primary" id="endButton">Finish Study</button>
+    <div class="soft-divider"></div>
+
+    <div>
+      <button class="btn btn-primary" id="endButton">Finish Study</button>
+    </div>
+  </div>
+
   <script src="../../collector-experiments/User/Assets/Global/js/zoom_script.js"></script>
   <script>
-    // if (parent.parent.sona) {
     var initial_url = document.location.href;
     if (initial_url.includes("sona")) {
-    // if (parent.parent.sona) {
       $("#endButton").attr("onclick","Phase.add_response({main_complete: 2});Phase.submit();").html("Finish Study & Collect Credit");
     } else {
-      //$("#endButton").attr("onclick","Phase.add_response({main_complete: 2});Phase.go_to(16);");
       $("#endButton").attr("onclick","Phase.submit();");
     }
-    
   </script>
 </body>
