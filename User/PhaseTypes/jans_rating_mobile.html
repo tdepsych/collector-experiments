@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/radio_buttons.css">
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
-<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css?v=20261129-1">
 <script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
 <style>
   * {
@@ -163,114 +163,6 @@
     animation: none !important;
     content: '';
     z-index: 100;
-  }
-
-  .response1 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/one.svg) !important;
-  }
-  .response1:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/one.svg) !important;
-  }
-  .response1:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/one.svg) !important;
-  }
-
-  .response2 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/two.svg) !important;
-  }
-  .response2:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/two.svg) !important;
-  }
-  .response2:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/two.svg) !important;
-  }
-
-  .response3 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/three.svg) !important;
-  }
-  .response3:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/three.svg) !important;
-  }
-  .response3:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/three.svg) !important;
-  }
-
-  .response4 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/four.svg) !important;
-  }
-  .response4:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/four.svg) !important;
-  }
-  .response4:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/four.svg) !important;
-  }
-
-  .response5 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/five.svg) !important;
-  }
-  .response5:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/five.svg) !important;
-  }
-  .response5:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/five.svg) !important;
-  }
-
-  .response6 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/six.svg) !important;
-  }
-  .response6:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/six.svg) !important;
-  }
-  .response6:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/six.svg) !important;
-  }
-
-  .response7 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/seven.svg) !important;
-  }
-  .response7:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/seven.svg) !important;
-  }
-  .response7:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/seven.svg) !important;
-  }
-
-  .response8 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/eight.svg) !important;
-  }
-  .response8:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/eight.svg) !important;
-  }
-  .response8:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/eight.svg) !important;
-  }
-
-  .response9 {
-    background: #FFF !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/nine.svg) !important;
-  }
-  .response9:hover {
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/nine.svg) !important;
-  }
-  .response9:checked {
-    background: #3f97f6 !important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/nine.svg) !important;
   }
 
   html.jans-pwa-theme #container .word_item .checkboxes {
@@ -603,7 +495,7 @@
   <!--<form>-->
   <div id="items">
     <div class="word_item">
-      <p id="q1Label"><b>Personal use:</b> How often do you use the word {{word}} in any way - speaking or writing?</p>
+      <p id="q1Label"><b>Personal use:</b> How often do you use the word <b>{{word}}</b> in any way - speaking or writing?</p>
       <div class="checkboxes">
         <input type="radio" name="juse" class="option-input response1 radio juse" value="1">
         <input type="radio" name="juse" class="option-input response2 radio juse" value="2">
@@ -627,7 +519,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q2Label"><b>Familiarity:</b> How often do you encounter the word {{word}}? For example, you may hear it used in a conversation, on the radio, in a movie or on TV, or you may read the word in a magazine, book, on the Internet, etc.</p>
+      <p id="q2Label"><b>Familiarity:</b> How often do you encounter the word <b>{{word}}</b>? For example, you may hear it used in a conversation, on the radio, in a movie or on TV, or you may read the word in a magazine, book, on the Internet, etc.</p>
       <div class="checkboxes">
         <input type="radio" name="jfamilairty" class="option-input response1 radio jfamilairty" value="1">
         <input type="radio" name="jfamilairty" class="option-input response2 radio jfamilairty" value="2">
@@ -651,7 +543,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q3Label"><b>Offensiveness:</b> How offensive is the word {{word}} to you?</p>
+      <p id="q3Label"><b>Offensiveness:</b> How offensive is the word <b>{{word}}</b> to you?</p>
       <div class="checkboxes">
         <input type="radio" name="joffense" class="option-input response1 radio joffense" value="1">
         <input type="radio" name="joffense" class="option-input response2 radio joffense" value="2">
@@ -674,7 +566,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q4Label"><b>Tabooness:</b> How taboo or socially unacceptable is the word {{word}} to people in general? Imagine the word being used at work, in a classroom, at a religious service, at a cocktail party, with friends, with family, etc.</p>
+      <p id="q4Label"><b>Tabooness:</b> How taboo or socially unacceptable is the word <b>{{word}}</b> to people in general? Imagine the word being used at work, in a classroom, at a religious service, at a cocktail party, with friends, with family, etc.</p>
       <div class="checkboxes">
         <input type="radio" name="jtaboo" class="option-input response1 radio jtaboo" value="1">
         <input type="radio" name="jtaboo" class="option-input response2 radio jtaboo" value="2">
@@ -698,7 +590,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q6Label"><b>Arousal:</b> How exciting is the word {{word}}? Consider how much the word grabs your attention when you hear it spoken or see it written. </p>
+      <p id="q6Label"><b>Arousal:</b> How exciting is the word <b>{{word}}</b>? Consider how much the word grabs your attention when you hear it spoken or see it written. </p>
       <div class="checkboxes">
         <input type="radio" name="jarousal" class="option-input response1 radio jarousal" value="1">
         <input type="radio" name="jarousal" class="option-input response2 radio jarousal" value="2">
@@ -722,7 +614,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q7Label"><b>Vocalisability:</b> How likely are you to say the word {{word}} out loud in response to pain or frustration? For example, if you stubbed your toe on a table.</p>
+      <p id="q7Label"><b>Vocalisability:</b> How likely are you to say the word <b>{{word}}</b> out loud in response to pain or frustration? For example, if you stubbed your toe on a table.</p>
       <div class="checkboxes">
         <input type="radio" name="jq7" class="option-input response1 radio jq7" value="1">
         <input type="radio" name="jq7" class="option-input response2 radio jq7" value="2">
@@ -748,7 +640,7 @@
   </div>
   <!--Category question - not shuffled-->
     <div class="word_item">
-      <p id="q8Label"><b>Swear word:</b> Based on your interpretation of the the word {{word}}, do you consider the word {{word}} to be a swear word?</p>
+      <p id="q8Label"><b>Swear word:</b> Based on your interpretation of the the word <b>{{word}}</b>, do you consider the word <b>{{word}}</b> to be a swear word?</p>
         <div id="likert">
           <label class="jcat_container"><input name="jcat" type="radio" class="jcat" value="swear"/><span class="jcat_1 jcat">Yes</span></label>
           <label class="jcat_container"><input name="jcat" type="radio" class="jcat" value="non-swear"/><span class="jcat_2 jcat">No</span></label>

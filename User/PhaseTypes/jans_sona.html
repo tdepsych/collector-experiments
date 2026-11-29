@@ -1,0 +1,117 @@
+<!--'Route Participants Back To SONA' PhaseType-->
+<!-- ---development---
+[{'task_title':'SONA', 'task_body_text':'Holding text for development purposes'}]
+---development--- -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css?v=20261129-1">
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
+<style>
+  project_progress_bar {
+    display: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    display: block;
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: Roboto-Light !important;
+  }
+
+  #container {
+    width: min(96%, 820px);
+    max-height: none;
+    margin: 0 auto;
+    padding: 52px 16px calc(32px + env(safe-area-inset-bottom));
+    font-size: clamp(15px, 2.2vw, 18px);
+    line-height: 1.6;
+  }
+
+  #container h2 {
+    margin: 0 0 24px;
+    border: none;
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    font-size: clamp(24px, 6vw, 40px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  #container h2 span {
+    padding: 0;
+  }
+
+  #sona_body {
+    margin: 0 auto 24px;
+    overflow-wrap: anywhere;
+  }
+
+  #sona_body b,
+  #sona_body strong {
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    font-weight: normal;
+  }
+
+  #sona_btn {
+    max-width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-family: 'Montserrat-ExtraBold', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 480px) {
+    #sona_btn {
+      width: 100%;
+    }
+  }
+</style>
+<button id="zoomOut" tabindex="-1"></button>
+<button id="zoomIn" tabindex="-1"></button>
+<div id="container">
+  <h2><span>Collect Your SONA Credit</span></h2>
+  <div id="sona_body">
+    Thank you for completing the study. We really appreciate your time.
+    <br><br>
+    Please use the button below to return to SONA and receive your credit.
+    <br><br>
+    If the button is missing or you have any problems collecting your credit,
+    please email <a href="mailto:c.g.dobson@pgr.reading.ac.uk">c.g.dobson@pgr.reading.ac.uk</a>
+    so Chris can arrange your credit manually.
+  </div>
+  <a class="btn btn-outline-primary" id="sona_btn" href="#" target="_blank" rel="noopener">Return to SONA and receive your credit</a>
+</div>
+<script>
+
+  var initial_url = document.location.href;
+  var url_array = initial_url.split('sona=');
+  var sonaID = url_array[1];
+  var updated_url = '{{text}}' + sonaID;
+  
+  $("#sona_btn").attr("href", updated_url)
+  //appropriate_message("Your SONA");
+  Phase.set_timer(function(){
+    if (sonaID == null){
+      appropriate_message("Your SONA ID was not correctly captured by the programme when you started the study, this means we need to manually award you your credit for completing the study. Please contact the researchers to arrange this.");
+      $("#sona_btn").hide();
+    } else {
+      // do nothing
+    }  
+  },0)
+  
+  $("#sona_btn").click(function() {
+    appropriate_message("Thank you for completing the experiment and collecting your credit. You may now close this browser window.");
+  });
+</script>
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/zoom_script.js"></script>

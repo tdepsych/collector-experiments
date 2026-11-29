@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
 <link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
-<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css?v=20261129-1">
 <script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
 <script src="https://www.swearingscience.co.uk/collector/assets/global/js/detect_fullscreen.js"></script>
 
@@ -30,17 +30,24 @@
   }
 
   #container {
-    overflow-y: hidden;
-    overflow-x: hidden;
-    height: auto !important;
-    max-height: none !important;
-    width: min(96%, 980px) !important;
-    margin: 0 auto;
-    padding: 48px 14px 36px;
-    font-size: clamp(14px, 2.2vw, 18px);
     line-height: 1.65;
-    font-family: Roboto-Light !important;
     text-align: center;
+  }
+
+  .debrief-sheet {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 1rem;
+    padding: 2rem clamp(18px, 4vw, 48px) .65rem;
+    border: 1px solid var(--jans-line);
+    border-radius: .8rem;
+    background: #fff;
+  }
+
+  @media (min-width: 992px) {
+    html.jans-pwa-theme #container {
+      width: min(96%, 980px) !important;
+    }
   }
 
   #container,
@@ -61,8 +68,8 @@
 
   #uorLogo {
     display: block;
-    margin: 0 auto 16px;
-    width: clamp(180px, 50vw, 320px);
+    margin: 0 auto 6px;
+    width: clamp(150px, 35vw, 250px);
     height: auto;
   }
 
@@ -149,10 +156,6 @@
       font-size: 12px;
     }
 
-    #uorLogo {
-      width: 65vw;
-    }
-
     #endButton {
       padding: .55rem .85rem;
       font-size: 14px;
@@ -210,8 +213,8 @@
   <button id="zoomIn" tabindex="-1"></button>
 
   <div id="container">
+    <div class="debrief-sheet">
     <img id="uorLogo" src="https://www.swearingscience.co.uk/collector/assets/global/img/uor.svg" />
-    <br>
     School of Psychology and Clinical Language Sciences,<br>Whitenights, Reading, RG6 6AL
     <br/>
     <div class="soft-divider"></div>
@@ -285,6 +288,7 @@
     </span>
     <div class="soft-divider"></div>
 
+    </div>
     <div>
       <button class="btn btn-primary" id="endButton">Finish Study</button>
     </div>
