@@ -6,11 +6,13 @@
 ---development---
 -->
 <!-- it can help to add a description between the --'s of what this code does -->
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/apple_mobile.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/radio_buttons.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Fonts/fonts.css">
-<script src="../../collector-experiments/User/Assets/Global/js/detect_fullscreen.js"></script>
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/radio_buttons.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/detect_fullscreen.js"></script>
 <style>
   * {
     box-sizing: border-box;
@@ -46,6 +48,10 @@
     box-shadow: none !important;
     background: none !important;
     text-decoration: none !important;
+  }
+
+  html.jans-pwa-theme #container #task_heading {
+    text-align: center;
   }
   
   #task_heading::before,
@@ -237,6 +243,19 @@
     pointer-events: none;
   }
 
+  html.jans-pwa-theme #container .word_item .checkboxes {
+    width: calc(100% - 2rem);
+    background-image: linear-gradient(var(--jans-line), var(--jans-line));
+    background-repeat: no-repeat;
+    background-size: 88.8889% 1px;
+    background-position: center 22px;
+  }
+
+  html.jans-pwa-theme #container .rating-choice > span {
+    max-width: 36px;
+    font-size: 16px;
+  }
+
   /* scale layout */
   #checkboxes,
   .checkboxes {
@@ -425,14 +444,9 @@
     color: #ffffff;
   }
   
-  #likert span:hover {
-    background: #a7d4ef;
-    color: #ffffff;
-    cursor: pointer;
-  }
-  
   #control_followup {
-    margin-top: 8px;
+    margin-top: 0;
+    padding-top: 24px;
   }
   
   

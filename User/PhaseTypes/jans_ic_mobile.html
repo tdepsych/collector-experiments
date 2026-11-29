@@ -8,11 +8,14 @@
 -->
 <!DOCTYPE html>
 </html>
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/apple_mobile.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/radio_buttons.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Fonts/fonts.css">
-<script src="../../collector-experiments/User/Assets/Global/js/detect_fullscreen.js"></script>
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/radio_buttons.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<link rel="preload" href="https://www.swearingscience.co.uk/collector/assets/global/img/checked.svg" as="image" type="image/svg+xml">
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/detect_fullscreen.js"></script>
 <style>
   * {
     box-sizing: border-box;
@@ -25,6 +28,10 @@
     height: auto !important;
     max-height: none !important;
     font-family: Roboto-Light !important;
+  }
+
+  html.jans-pwa-theme body {
+    overflow: visible !important;
   }
   
   #container {
@@ -102,6 +109,27 @@
     margin: 0 auto 16px;
     width: clamp(180px, 50vw, 320px);
     height: auto;
+  }
+  html.jans-pwa-theme #container #regForm > .tab {
+    padding-top: 2rem;
+    padding-left: clamp(18px, 4vw, 48px);
+    padding-right: clamp(18px, 4vw, 48px);
+  }
+
+  html.jans-pwa-theme #container.information-sheet #uorLogo {
+    width: clamp(150px, 35vw, 250px);
+    margin: 0 auto 6px;
+  }
+
+  html.jans-pwa-theme #container.information-sheet #nextBtn {
+    width: 160px;
+    max-width: 100%;
+  }
+
+  @media (min-width: 992px) {
+    html.jans-pwa-theme #container {
+      width: min(96%, 980px) !important;
+    }
   }
 
   hr {
@@ -449,8 +477,7 @@
     <!-- ----------------------------- -->
         
         <div class="tab">
-      <img id="uorLogo" src="../../collector-experiments/User/Assets/Global/img/uor.svg" />
-      <br>
+      <img id="uorLogo" src="https://www.swearingscience.co.uk/collector/assets/global/img/uor.svg" />
       School of Psychology and Clinical Language Sciences,<br>Whitenights, Reading, RG6 6AL
       <br/>
       <div class="soft-divider"></div>
@@ -507,7 +534,7 @@
       Your data will be kept anonymous, confidential, and securely stored, with only a random ID identifying it. The final dataset collected from this study will be preserved and made available in anonymised form, so that data can be re-used by others. This dataset will contain the descriptive statistics (means and standard deviations) for each word across the six rating scales, as well as the total individual difference questionnaire scores and demographic information of each participant. No personally identifiable information will be contained within this dataset.
       <br><br>
       <b>Who can I contact about data privacy and storage?</b><br>
-      The organisation responsible for protection of your personal information is the University of Reading (the Data Controller). Queries regarding data protection and your rights should be directed to the University Data Protection Officer at imps@reading.ac.uk, or in writing to: University of Reading, Information Management & Policy Services, Whiteknights House, Pepper Lane, Whiteknights, Reading , RG6 6UR.
+      The organisation responsible for protection of your personal information is the University of Reading (the Data Controller). Queries regarding data protection and your rights should be directed to the University Data Protection Officer at imps@reading.ac.uk, or in writing to: University of Reading, Information Management & Policy Services, Whiteknights House, Whiteknights, Reading, RG6 6UR.
       <br><br>
       The University of Reading collects, analyses, uses, shares, and retains personal data for the purposes of research in the public interest. Under data protection law we are required to inform you that this use of the personal data we may hold about you is on the lawful basis of being a public task in the public interest and where it is necessary for scientific or historical research purposes. If you withdraw from a research study, which processes your personal data, dependant on the stage of withdrawal, we may still rely on this lawful basis to continue using your data if your withdrawal would be of significant detriment to the research study aims. We will always have in place appropriate safeguards to protect your personal data.
       <br><br>
@@ -538,7 +565,7 @@
     <div class="tab">
       <input type="hidden" name="consent_pii_participant_name" id="participant_name" value=""/>
       <input type="hidden" name="consent_pii_participant_email" id="participant_email" value=""/>
-      <img id="uorLogo" src="../../collector-experiments/User/Assets/Global/img/uor.svg" />
+      <img id="uorLogo" src="https://www.swearingscience.co.uk/collector/assets/global/img/uor.svg" />
       <br>
       School of Psychology and Clinical Language Sciences,<br>Whitenights, Reading, RG6 6AL
       <br/>
@@ -680,6 +707,7 @@
   
   var tab = $('.tab');
   tab[n].style.display = "block";
+  $('#container').toggleClass('information-sheet', n === 0);
   //... and fix the Previous/Next buttons:
   if (n == 0) {
     document.getElementById("prevBtn").style.display = "none";

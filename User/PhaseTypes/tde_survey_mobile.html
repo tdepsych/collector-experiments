@@ -1,10 +1,13 @@
 <!--tde_survey_mobile. This is a responsive mobile friendly survey -->
 <!DOCTYPE html>
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/apple_mobile.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/radio_buttons.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Fonts/fonts.css">
-<script src="../../collector-experiments/User/Assets/Global/js/detect_fullscreen.js"></script>
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/radio_buttons.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<link rel="preload" href="https://www.swearingscience.co.uk/collector/assets/global/img/checked.svg" as="image" type="image/svg+xml">
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/detect_fullscreen.js"></script>
 
 <style>
 /********************/
@@ -96,6 +99,205 @@ input[type="number"] {
 
 #survey_outline {
   width: 100%;
+}
+
+/* Questionnaire headings and item cards */
+html.jans-pwa-theme #survey_container.jans-questionnaire h2,
+html.jans-pwa-theme #survey_container.jans-questionnaire h2 span {
+  font-family: Fredoka, Manrope, system-ui, sans-serif !important;
+  font-weight: 600;
+  color: var(--jans-blue);
+  text-align: center;
+}
+
+/* Remove the enclosing panel and allow individual item cards */
+html.jans-pwa-theme .jans-questionnaire #survey_outline .table_break {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+
+html.jans-pwa-theme .jans-questionnaire .table_break > tbody,
+html.jans-pwa-theme .jans-questionnaire .table_break > tbody > tr {
+  display: block;
+  width: 100%;
+}
+
+html.jans-pwa-theme .jans-questionnaire .table_break > tbody > tr:empty {
+  display: none;
+}
+
+/* Upper half: item statement */
+html.jans-pwa-theme .jans-questionnaire tr:has(> td[id$="_question"]) {
+  margin-top: 16px;
+}
+
+html.jans-pwa-theme .jans-questionnaire td[id$="_question"] {
+  display: block;
+  width: 100% !important;
+  padding: 20px 16px 12px;
+  border: 1px solid var(--jans-line);
+  border-bottom: none;
+  border-radius: .8rem .8rem 0 0;
+  background: #fff;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 400 !important;
+  line-height: 1.5;
+}
+
+/* Lower half: response buttons */
+html.jans-pwa-theme .jans-questionnaire tr:has(> td[id$="_question"]) + tr > td:has(> .btn-group-toggle) {
+  display: block;
+  width: 100%;
+  padding: 0 16px 20px;
+  border: 1px solid var(--jans-line);
+  border-top: none;
+  border-radius: 0 0 .8rem .8rem;
+  background: #fff;
+}
+
+/* Demographics layout */
+html.jans-pwa-theme #survey_container.jans-demographics {
+  text-align: center;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics h2,
+html.jans-pwa-theme #survey_container.jans-demographics h2 span {
+  font-family: Fredoka, Manrope, system-ui, sans-serif !important;
+  font-weight: 600;
+  color: var(--jans-blue);
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics #instruc {
+  display: block;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Separate cards rather than one enclosing white table */
+html.jans-pwa-theme #survey_container.jans-demographics #survey_outline > table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 16px;
+  border: none;
+  background: transparent;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics #survey_outline > table > tbody > tr:empty,
+html.jans-pwa-theme #survey_container.jans-demographics #survey_outline > table > tbody > tr:has(> td > hr:only-child) {
+  display: none;
+}
+
+/* Each generated question cell contains its prompt and responses */
+html.jans-pwa-theme #survey_container.jans-demographics td[id$="_question"] {
+  width: 100% !important;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--jans-line);
+  border-radius: .8rem;
+  background: #fff;
+  text-align: center !important;
+  font-size: 1rem;
+  font-weight: 600 !important;
+  line-height: 1.5;
+}
+
+/* Centre each response list, with aligned options inside it */
+html.jans-pwa-theme #survey_container.jans-demographics .checkboxes {
+  width: min(100%, 28rem);
+  margin: 6px auto 0;
+  text-align: left;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics .checkboxes:first-of-type {
+  margin-top: 16px;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics .custom-control-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: .65rem 1rem;
+  border: 1px solid var(--jans-line);
+  border-radius: 50px;
+  background: #fff;
+  color: var(--jans-blue);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 400 !important;
+  line-height: 1.5;
+  transform: none;
+  cursor: pointer;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics .custom-control-label .option-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  float: none;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  transform: none !important;
+  z-index: auto;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics .custom-control-label:has(.option-input:checked) {
+  background: var(--jans-blue);
+  color: #fff;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics .custom-control-label:has(.option-input:focus-visible) {
+  outline: 2px solid var(--jans-blue);
+  outline-offset: 3px;
+}
+
+/* Centre the age input */
+html.jans-pwa-theme #survey_container.jans-demographics input[type="number"] {
+  display: block;
+  width: min(100%, 240px);
+  min-height: 44px;
+  margin: 16px auto 0;
+  padding: .65rem 1rem;
+  border-radius: 50px;
+  text-align: center;
+}
+
+/* Navigation */
+html.jans-pwa-theme #survey_container.jans-demographics #survey_buttons {
+  margin-top: 0;
+  text-align: center;
+}
+
+html.jans-pwa-theme #survey_container.jans-demographics #proceed_button {
+  min-width: 160px;
+}
+
+@media (hover: hover) {
+  html.jans-pwa-theme #survey_container.jans-demographics .custom-control-label:not(:has(.option-input:checked)):hover {
+    border-color: var(--jans-blue);
+    background: var(--jans-blue);
+    color: #fff;
+  }
 }
 
 #survey_buttons {
@@ -297,7 +499,7 @@ input[type="number"] {
 
 .option-input.radio:checked {
   background: #3f97f6;
-  background-image: url(../Default/DefaultPhaseTypes/checked.svg);
+  background-image: url('https://www.swearingscience.co.uk/collector/assets/global/img/checked.svg');
   background-size: 12px;
   background-repeat: no-repeat;
   background-position: center;
@@ -352,7 +554,7 @@ input[type="number"] {
 
 .custom-checkbox .custom-control-input:checked + label::before {
   background-color: #3f97f6;
-  background-image: url('../Default/DefaultPhaseTypes/checked.svg');
+  background-image: url('https://www.swearingscience.co.uk/collector/assets/global/img/checked.svg');
   background-size: 12px;
   background-repeat: no-repeat;
   background-position: center;
@@ -562,6 +764,15 @@ input[type="number"] {
 <script>
   var notes = "{{notes}}";
   current_survey = "{{survey}}";
+  $('#survey_container').toggleClass(
+    'jans-demographics',
+    current_survey.toLowerCase() === 'jans_demo.csv'
+  );
+  $('#survey_container').toggleClass(
+    'jans-questionnaire',
+    ['bfi_jans.csv', 'trait_anger.csv', 'ipip_anger.csv', 'verbal_agressiveness.csv']
+      .indexOf(current_survey.toLowerCase()) !== -1
+  );
 
   setTimeout(function(){ 
     var word = "{{task_body_text}}";

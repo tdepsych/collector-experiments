@@ -7,48 +7,58 @@
 -->
 <!-- it can help to add a description between the --'s of what this code does -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/apple_mobile.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/radio_buttons.css">
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/apple_mobile.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/radio_buttons.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/fonts/fonts.css">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/jans_collector.css">
+<script src="https://www.swearingscience.co.uk/collector/assets/global/js/jans_collector.js"></script>
 <style>
   * {
     box-sizing: border-box;
   }
 
   html, body {
+    display: block;
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+    background: #F0F0FA;
+    color: #214a96;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: Roboto-Light !important;
   }
-  
+
   #container {
-    margin-top: 5%;
-    width: min(92%, 900px) !important;
-    margin-left: auto;
-    margin-right: auto;
+    width: min(100%, 760px) !important;
+    max-height: none;
+    margin: 0 auto;
+    padding: 14px 18px 32px;
   }
-  
+
   #container p {
     font-family: inherit;
     font-weight: inherit;
-    text-align: center;
+    text-align: left;
     width: 100% !important;
     line-height: 1.5;
   }
   
   #task_heading {
     font-family: 'Montserrat-ExtraBold', sans-serif !important;
-    font-size: clamp(24px, 5vw, 40px);
-    line-height: 1.15;
-    color: #000;
-    margin: 0 auto 22px;
+    font-size: clamp(26px, 6.5vw, 34px);
+    line-height: 1.2;
+    color: #123783;
+    text-align: left;
+    margin: 0 0 18px;
     padding: 0;
     border: none !important;
     box-shadow: none !important;
     background: none !important;
     text-decoration: none !important;
-    overflow-wrap: break-word;
-    word-break: break-word;
-    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    text-transform: none;
   }
   
   #task_heading::before,
@@ -68,8 +78,8 @@
     font-weight: normal;
   }
   
-  .word_highlight {
-    color: #3f97f6;
+  #container .word_highlight {
+    color: inherit;
     font-family: 'Montserrat-ExtraBold', sans-serif;
     font-weight: normal;
   }
@@ -105,6 +115,29 @@
   
   .page-bottom-space {
     height: 6px;
+  }
+  
+  #container .word_item {
+    background: #fff;
+    border: 1px solid #d2d6ed;
+    border-radius: 14px;
+    padding: 16px 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  #container .word_item p {
+    margin: 0 0 20px;
+    padding: 4px 8px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
+  #container .word_item > .soft-divider {
+    display: none;
+  }
+
+  #container > p {
+    margin: 0 0 18px;
   }
 
   #endRadio:after {
@@ -240,33 +273,76 @@
     background-image: url(../../collector-experiments/User/Assets/Global/img/radio_numbers/checked/nine.svg) !important;
   }
 
-  /* Keep your original number sizing */
-  .option-input {
-    position: relative !important;
-    background-size: 10px !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    transform: scale(1.5) !important;
+  html.jans-pwa-theme #container .word_item .checkboxes {
+    width: calc(100% - 2rem);
+    background-image: linear-gradient(var(--jans-line), var(--jans-line));
+    background-repeat: no-repeat;
+    background-size: 88.8889% 1px;
+    background-position: center 22px;
   }
 
-  .option-input:checked,
-  .option-input:hover {
-    background-size: 10px !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
+  html.jans-pwa-theme #container .rating-choice > span {
+    max-width: 36px;
+    font-size: 16px;
   }
-
-  /* Connector line between buttons */
-  .option-input:after {
+  
+  #container .rating-choice {
+    position: relative;
     display: block;
-    content: " ";
+    width: 100%;
+    max-width: 38px;
+    aspect-ratio: 1;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  #container .checkboxes .option-input {
     position: absolute !important;
-    bottom: 8px;
-    background: rgb(63, 151, 246);
-    height: 1px;
-    width: 30px;
-    right: -30px;
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    float: none;
+    opacity: 0;
+    background: none !important;
+    transform: none !important;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  #container .rating-choice > span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #e0e3ef;
+    border-radius: 50%;
+    background: #fff;
+    color: #123783;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  #container .rating-choice:hover > span {
+    background: #edf2ff;
+    border-color: #214a96;
+  }
+
+  #container .rating-choice > input:checked + span {
+    background: #214a96;
+    border-color: #214a96;
+    color: #fff;
+  }
+
+  #container .rating-choice > input:focus-visible + span {
+    outline: 2px solid #214a96;
+    outline-offset: 2px;
+  }
+
+  #container .checkboxes .option-input::after {
+    display: none;
   }
 
   /* =========================
@@ -281,11 +357,11 @@
     max-width: 645px;
     transform: none;
     display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    align-items: start;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    align-items: center;
     justify-items: center;
-    row-gap: 14px;
-    column-gap: 0;
+    row-gap: 12px;
+    column-gap: 3px;
   }
 
   #checkboxes > input[type="radio"],
@@ -312,10 +388,25 @@
 
   #anchorTable .minor,
   .anchorTable .minor {
-    display: grid;
-    grid-template-columns: repeat(9, 1fr);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
     width: 100%;
-    align-items: start;
+    align-items: flex-start;
+    font-style: normal;
+    color: #50566d;
+  }
+
+  #container .minor > .leftAlign3,
+  #container .minor > .centerAlign3,
+  #container .minor > .rightAlign3,
+  #container .minor > .leftAlign2,
+  #container .minor > .rightAlign2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   .leftAlign3,
@@ -414,12 +505,6 @@
     color: #ffffff;
   }
 
-  #likert span:hover {
-    background: #a7d4ef;
-    color: #ffffff;
-    cursor: pointer;
-  }
-
   #likert-line {
     content: " ";
     position: relative;
@@ -513,14 +598,12 @@
   }
 </style>
 <div id="container">
-  <div id="task_heading">Word Rating: {{word}}</div>
-  <br>
+  <div id="task_heading">Word to rate: {{word}}</div>
   <p>Read the scales carefully before you start rating the word!</p>
-  <br>
   <!--<form>-->
   <div id="items">
     <div class="word_item">
-      <p id="q1Label"><b>Personal use:</b> How often do <b>YOU</b> use the word <span class="word_highlight">{{word}}</span> in any way - speaking or writing?</p>
+      <p id="q1Label"><b>Personal use:</b> How often do you use the word {{word}} in any way - speaking or writing?</p>
       <div class="checkboxes">
         <input type="radio" name="juse" class="option-input response1 radio juse" value="1">
         <input type="radio" name="juse" class="option-input response2 radio juse" value="2">
@@ -544,7 +627,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q2Label"><b>Familiarity:</b> How often do you <b>encounter</b> the word <span class="word_highlight">{{word}}</span>? For example, you may hear it used in a conversation, on the radio, in a movie or on TV, or you may read the word in a magazine, book, on the Internet, etc.</p>
+      <p id="q2Label"><b>Familiarity:</b> How often do you encounter the word {{word}}? For example, you may hear it used in a conversation, on the radio, in a movie or on TV, or you may read the word in a magazine, book, on the Internet, etc.</p>
       <div class="checkboxes">
         <input type="radio" name="jfamilairty" class="option-input response1 radio jfamilairty" value="1">
         <input type="radio" name="jfamilairty" class="option-input response2 radio jfamilairty" value="2">
@@ -568,7 +651,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q3Label"><b>Offensiveness:</b> How offensive is the word <span class="word_highlight">{{word}}</span> to <b>YOU</b>?</p>
+      <p id="q3Label"><b>Offensiveness:</b> How offensive is the word {{word}} to you?</p>
       <div class="checkboxes">
         <input type="radio" name="joffense" class="option-input response1 radio joffense" value="1">
         <input type="radio" name="joffense" class="option-input response2 radio joffense" value="2">
@@ -591,7 +674,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q4Label"><b>Tabooness:</b> How taboo or <b>socially unacceptable</b>  is the word <span class="word_highlight">{{word}}</span> to <b>people in general</b>? Imagine the word being used at work, in a classroom, at a religious service, at a cocktail party, with friends, with family, etc.</p>
+      <p id="q4Label"><b>Tabooness:</b> How taboo or socially unacceptable is the word {{word}} to people in general? Imagine the word being used at work, in a classroom, at a religious service, at a cocktail party, with friends, with family, etc.</p>
       <div class="checkboxes">
         <input type="radio" name="jtaboo" class="option-input response1 radio jtaboo" value="1">
         <input type="radio" name="jtaboo" class="option-input response2 radio jtaboo" value="2">
@@ -615,7 +698,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q6Label"><b>Arousal:</b> How exciting is the word <span class="word_highlight">{{word}}</span>? Consider how much the word <b>grabs your attention</b> when you hear it spoken or see it written. </p>
+      <p id="q6Label"><b>Arousal:</b> How exciting is the word {{word}}? Consider how much the word grabs your attention when you hear it spoken or see it written. </p>
       <div class="checkboxes">
         <input type="radio" name="jarousal" class="option-input response1 radio jarousal" value="1">
         <input type="radio" name="jarousal" class="option-input response2 radio jarousal" value="2">
@@ -639,7 +722,7 @@
       <div class="soft-divider"></div>
     </div>
     <div class="word_item">
-      <p id="q7Label"><b>Vocalisability:</b> How likely are <b>YOU</b> to say the word <span class="word_highlight">{{word}}</span> out loud <b>in response to pain or frustration</b>? For example, if you stubbed your toe on a table.</p>
+      <p id="q7Label"><b>Vocalisability:</b> How likely are you to say the word {{word}} out loud in response to pain or frustration? For example, if you stubbed your toe on a table.</p>
       <div class="checkboxes">
         <input type="radio" name="jq7" class="option-input response1 radio jq7" value="1">
         <input type="radio" name="jq7" class="option-input response2 radio jq7" value="2">
@@ -665,7 +748,7 @@
   </div>
   <!--Category question - not shuffled-->
     <div class="word_item">
-      <p id="q8Label"><b>Swear word:</b> Based on <b>your interpretation</b> of the the word <span class="word_highlight">{{word}}</span>, do you consider the word <span class="word_highlight">{{word}}</span> to be a swear word?</p>
+      <p id="q8Label"><b>Swear word:</b> Based on your interpretation of the the word {{word}}, do you consider the word {{word}} to be a swear word?</p>
         <div id="likert">
           <label class="jcat_container"><input name="jcat" type="radio" class="jcat" value="swear"/><span class="jcat_1 jcat">Yes</span></label>
           <label class="jcat_container"><input name="jcat" type="radio" class="jcat" value="non-swear"/><span class="jcat_2 jcat">No</span></label>
@@ -683,6 +766,12 @@
   function appropriate_message(this_message) {
     bootbox.alert(this_message);
   }
+  
+  $('.checkboxes > input[type="radio"]').each(function() {
+    $(this)
+      .wrap('<label class="rating-choice"></label>')
+      .after($('<span></span>').text(this.value));
+  });
   
   var score1 = null;
   var score2 = null;

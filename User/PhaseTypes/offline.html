@@ -1,17 +1,18 @@
 <!-- offline.html used to stop access to a study when REDCap is offline (or data collection has finished) -->
-<link rel="stylesheet" href="../../collector-experiments/User/Assets/Global/css/global_css.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.swearingscience.co.uk/collector/assets/global/css/global_css.css">
 <style>
   @font-face {
     font-family: 'Montserrat-ExtraLight';
-    src: url('../../collector-experiments/User/Assets/Fonts/Montserrat-ExtraLight.woff') format('woff');
+    src: url('https://www.swearingscience.co.uk/collector/assets/fonts/Montserrat-ExtraLight.woff') format('woff');
   }
   @font-face {
     font-family: 'Montserrat-ExtraBold';
-    src: url('../../collector-experiments/User/Assets/Fonts/Montserrat-ExtraBold.woff') format('woff');
+    src: url('https://www.swearingscience.co.uk/collector/assets/fonts/Montserrat-ExtraBold.woff') format('woff');
   }
   @font-face {
     font-family: 'Montserrat-BlackItalic';
-    src: url('../../collector-experiments/User/Assets/Fonts/Montserrat-BlackItalic.woff') format('woff');
+    src: url('https://www.swearingscience.co.uk/collector/assets/fonts/Montserrat-BlackItalic.woff') format('woff');
   }
   * {
     margin: 0;
@@ -23,9 +24,9 @@
        background: #FFF;
   }
   #oops {
-    font-size: 150px!important;
+    font-size: clamp(48px, 20vw, 150px)!important;
     font-family: Montserrat-BlackItalic!important;
-    background-image: url(../../collector-experiments/User/Assets/Global/img/mind.jpg);
+    background-image: url('https://www.swearingscience.co.uk/collector/assets/global/img/mind.jpg');
       background-repeat: repeat;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -43,6 +44,9 @@
   }
   #container {
     width: 100%!important;
+  }
+  #container p {
+    width: 50%!important;
   }
 </style>
 <div id="container">

@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Shared PWA colours */
+html.jans-pwa-theme {
+  color-scheme: light;
+  --jans-blue: #062B75;
+  --jans-orange: #F67E01;
+  --jans-line: #C4C8DC;
+  --jans-background: #F0F0FA;
+  --jans-text: #232A3D;
+}
+
+/* Page layout and typography */
+html.jans-pwa-theme,
+html.jans-pwa-theme body {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 100%;
+  max-height: none !important;
+  margin: 0;
+  background: var(--jans-background) !important;
+  color: var(--jans-text);
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.jans-pwa-theme #container,
+html.jans-pwa-theme #survey_container {
+  width: min(100%, 41rem) !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: 1.25rem 1.25rem
+    calc(2rem + env(safe-area-inset-bottom)) !important;
+  font-size: 1rem;
+  overflow: visible !important;
+}
+
+html.jans-pwa-theme #survey_container #container {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+html.jans-pwa-theme #container *,
+html.jans-pwa-theme #survey_container *,
+html.jans-pwa-theme .bootbox * {
+  font-family: Manrope, system-ui, sans-serif !important;
+}
+
+html.jans-pwa-theme #container p,
+html.jans-pwa-theme #survey_container p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+html.jans-pwa-theme #container b,
+html.jans-pwa-theme #container strong,
+html.jans-pwa-theme #survey_container b,
+html.jans-pwa-theme #survey_container strong {
+  font-weight: 800;
+}
+
+/* Headings */
+html.jans-pwa-theme #container #task_heading,
+html.jans-pwa-theme #container #oops,
+html.jans-pwa-theme #container h2,
+html.jans-pwa-theme #container h5,
+html.jans-pwa-theme #survey_container h2,
+html.jans-pwa-theme #instruct_text {
+  font-family: Fredoka, Manrope, system-ui, sans-serif !important;
+  font-weight: 600;
+  color: var(--jans-blue);
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+html.jans-pwa-theme #container #task_heading,
+html.jans-pwa-theme #survey_container h2 {
+  margin: 0 0 1rem;
+  text-align: left;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+}
+
+html.jans-pwa-theme #container h2 span {
+  padding: 0;
+  background: transparent;
+}
+
+html.jans-pwa-theme #container .study-title {
+  color: var(--jans-blue);
+}
+
+/* Rating cards and information panels */
+html.jans-pwa-theme #container .word_item,
+html.jans-pwa-theme #regForm > .tab {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem .65rem .65rem;
+  border: 1px solid var(--jans-line);
+  border-radius: .8rem;
+  background: #fff;
+}
+
+html.jans-pwa-theme #container .word_item p {
+  margin: 0 0 1rem;
+  padding: .25rem .5rem;
+  color: var(--jans-blue);
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  line-height: 1.5;
+}
+
+html.jans-pwa-theme #container .word_item p b {
+  font-weight: 800;
+}
+
+html.jans-pwa-theme #container .word_highlight {
+  color: inherit;
+  font-weight: 800;
+}
+
+html.jans-pwa-theme #container .word_item > .soft-divider {
+  display: none;
+}
+
+/* Circular numbered scales */
+html.jans-pwa-theme #container .word_item .checkboxes {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: clamp(2px, .6vw, 5px);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  transform: none;
+}
+
+html.jans-pwa-theme #container .rating-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 44px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  aspect-ratio: auto;
+  cursor: pointer;
+}
+
+html.jans-pwa-theme #container .rating-choice > input {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  opacity: 0;
+  background: none !important;
+  transform: none !important;
+  z-index: 1;
+  cursor: pointer;
+}
+
+html.jans-pwa-theme #container .rating-choice > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  border: 1px solid #D9DDE8;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--jans-blue);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+html.jans-pwa-theme #container .rating-choice > input:checked + span {
+  border-color: var(--jans-blue);
+  background: var(--jans-blue);
+  color: #fff;
+}
+
+html.jans-pwa-theme #container .rating-choice > input:focus-visible + span {
+  outline: 2px solid var(--jans-blue);
+  outline-offset: 2px;
+}
+
+html.jans-pwa-theme #container .word_item .checkboxes > br,
+html.jans-pwa-theme #container .word_item .checkboxes > .responseValues,
+html.jans-pwa-theme #container .word_item .checkboxes .option-input::after {
+  display: none;
+}
+
+/* Scale anchors */
+html.jans-pwa-theme #container #anchorTable,
+html.jans-pwa-theme #container .anchorTable {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  margin: .55rem 0 0;
+  transform: none;
+}
+
+html.jans-pwa-theme #container #anchorTable .minor,
+html.jans-pwa-theme #container .anchorTable .minor {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .5rem;
+  width: 100%;
+  font-size: .83rem;
+  font-style: normal;
+  color: var(--jans-text);
+}
+
+html.jans-pwa-theme #container #anchorTable .minor > div,
+html.jans-pwa-theme #container .anchorTable .minor > div {
+  flex: 1;
+  min-width: 0;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+/* Yes/No choices */
+html.jans-pwa-theme #container #likert {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 6.75rem));
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+html.jans-pwa-theme #container #likert .jcat_container {
+  width: 100%;
+  margin: 0;
+}
+
+html.jans-pwa-theme #container #likert .jcat_container > span {
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #D9DDE8;
+  border-radius: 50px;
+  background: #fff !important;
+  color: var(--jans-text) !important;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+html.jans-pwa-theme #container #likert input:checked + span {
+  border-color: var(--jans-blue);
+  background: var(--jans-blue) !important;
+  color: #fff !important;
+}
+
+/* Navigation buttons */
+html.jans-pwa-theme #proceed_button,
+html.jans-pwa-theme #previous_button,
+html.jans-pwa-theme #prevBtn,
+html.jans-pwa-theme #nextBtn,
+html.jans-pwa-theme #endButton,
+html.jans-pwa-theme #sona_btn {
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--jans-blue);
+  border-radius: 50px;
+  background: var(--jans-blue);
+  color: #fff;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: normal;
+  text-decoration: none;
+}
+
+html.jans-pwa-theme #previous_button,
+html.jans-pwa-theme #prevBtn {
+  background: #fff;
+  color: var(--jans-blue);
+}
+
+html.jans-pwa-theme #nextBtn.submitBtn:not(.submitBtn_active),
+html.jans-pwa-theme button:disabled {
+  background: #D9DCE5;
+  border-color: var(--jans-line);
+  color: #686E7E;
+  cursor: not-allowed;
+}
+
+/* Demographics and questionnaire controls */
+html.jans-pwa-theme #survey_container .form-control {
+  min-height: 44px;
+  padding: .65rem;
+  border: 1px solid var(--jans-line) !important;
+  border-radius: .4rem;
+  background: #fff;
+  color: var(--jans-text);
+  font-size: 1rem;
+}
+
+html.jans-pwa-theme #survey_outline .table_break_tabs {
+  border: 1px solid var(--jans-line);
+  border-radius: .8rem;
+  background: #fff;
+}
+
+html.jans-pwa-theme #survey_outline .text-primary:not(.text-danger):not(.text-success) {
+  color: var(--jans-blue) !important;
+}
+
+html.jans-pwa-theme #survey_outline .btn-group-toggle {
+  gap: .25rem;
+}
+
+html.jans-pwa-theme #survey_outline .btn-group-toggle > label.btn {
+  border: 1px solid #D9DDE8 !important;
+  border-radius: .4rem !important;
+  color: var(--jans-blue) !important;
+  font-size: clamp(.75rem, 2.6vw, .9rem) !important;
+  font-weight: 400;
+  line-height: 1.2 !important;
+  box-shadow: none;
+}
+
+html.jans-pwa-theme #survey_outline .btn-group-toggle > label.btn.active,
+html.jans-pwa-theme #survey_outline .btn-group-toggle > input.btn-check:checked + label.btn {
+  border-color: var(--jans-blue) !important;
+  background: var(--jans-blue) !important;
+  color: #fff !important;
+}
+
+html.jans-pwa-theme #survey_outline .btn-group-toggle > input.btn-check:focus-visible + label.btn {
+  outline: 2px solid var(--jans-blue);
+  outline-offset: 2px;
+}
+
+/* Pointer hover states */
+@media (hover: hover) {
+  html.jans-pwa-theme #survey_outline .btn-group-toggle > input.btn-check:not(:checked) + label.btn:hover,
+  html.jans-pwa-theme #container .rating-choice:hover > input:not(:checked) + span,
+  html.jans-pwa-theme #container #likert .jcat_container:hover > input:not(:checked) + span {
+    border-color: var(--jans-blue) !important;
+    background: var(--jans-blue) !important;
+    color: #fff !important;
+    cursor: pointer;
+  }
+
+  html.jans-pwa-theme #proceed_button:hover,
+  html.jans-pwa-theme #nextBtn.submitBtn_active:hover,
+  html.jans-pwa-theme #endButton:hover,
+  html.jans-pwa-theme #sona_btn:hover {
+    border-color: var(--jans-orange);
+    background: var(--jans-orange);
+    color: var(--jans-text);
+  }
+}
