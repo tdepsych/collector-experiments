@@ -33,6 +33,20 @@
   html.jans-pwa-theme body {
     overflow: visible !important;
   }
+
+  @media (hover: none) and (pointer: coarse) {
+    html,
+    body {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
   
   #container {
     overflow-y: hidden;
@@ -250,8 +264,10 @@
     font-family: Roboto-Light !important;
   }
 
-  .tooltipCon:hover .tooltiptext {
-    visibility: visible;
+  @media (hover: hover) and (pointer: fine) {
+    .tooltipCon:hover .tooltiptext {
+      visibility: visible;
+    }
   }
 
   .tooltipCon .tooltiptext::after {

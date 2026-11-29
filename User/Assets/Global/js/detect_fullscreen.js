@@ -169,6 +169,7 @@ function showFullscreenPrompt() {
 
   thisBootbox.dialog({
     title: "Full screen recommended",
+    className: "study-fullscreen-prompt",
     message:
       "To ensure the study looks as intended, please run this study in full screen mode.",
     closeButton: false,
