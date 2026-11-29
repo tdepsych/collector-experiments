@@ -10,6 +10,21 @@ html.jans-pwa-theme {
   --jans-text: #232A3D;
 }
 
+/* Hide scrollbars on touch devices while preserving scrolling */
+@media (hover: none) and (pointer: coarse) {
+  html.jans-pwa-theme,
+  html.jans-pwa-theme * {
+    scrollbar-width: none;
+  }
+
+  html.jans-pwa-theme::-webkit-scrollbar,
+  html.jans-pwa-theme *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
 /* Page layout and typography */
 html.jans-pwa-theme,
 html.jans-pwa-theme body {
