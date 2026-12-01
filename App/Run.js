@@ -956,7 +956,13 @@ function create_project_json_variables() {
 function resume_checkpoint() {
   const saved = window.localStorage.getItem("collector_resume");
 
-  if (!saved || Project.get_vars.platform === "preview") {
+  if (
+    !saved ||
+    Project.get_vars.platform === "preview" ||
+    project_json.parsed_proc.some(function (row) {
+      return row.phasetype === "offline";
+    })
+  ) {
     Project.activate_pipe();
     return;
   }
@@ -1592,7 +1598,10 @@ function parse_sheets() {
       case "github":
       case "onlinepreview":
         var proc_url = "../User/Projects/" + Project.get_vars.location + "/" + proc_sheet_name;
-        $.get(proc_url, function (proc_sheet_content) {
+        $.get({
+          url: proc_url,
+          cache: false
+        }, function (proc_sheet_content) {
           project_json.parsed_proc = Collector.PapaParsed(proc_sheet_content);
           proc_stim_loaded[1] = "procedure";
           if (proc_stim_loaded.join("-") === "stimuli-procedure") {
