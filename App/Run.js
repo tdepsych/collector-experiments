@@ -1598,16 +1598,38 @@ function parse_sheets() {
       case "github":
       case "onlinepreview":
         var proc_url = "../User/Projects/" + Project.get_vars.location + "/" + proc_sheet_name;
-        $.get({
-          url: proc_url,
-          cache: false
-        }, function (proc_sheet_content) {
-          project_json.parsed_proc = Collector.PapaParsed(proc_sheet_content);
-          proc_stim_loaded[1] = "procedure";
-          if (proc_stim_loaded.join("-") === "stimuli-procedure") {
-            Project.activate_pipe();
-          }
-        });
+        function load_procedure(attempt_no) {
+          $.ajax({
+            url: proc_url,
+            cache: false,
+            dataType: "text",
+            timeout: 10000,
+            success: function (proc_sheet_content) {
+              project_json.parsed_proc = Collector.PapaParsed(proc_sheet_content);
+              proc_stim_loaded[1] = "procedure";
+              if (proc_stim_loaded.join("-") === "stimuli-procedure") {
+                Project.activate_pipe();
+              }
+            },
+            error: function (request, status) {
+              if (attempt_no === 0) {
+                load_procedure(1);
+                return;
+              }
+
+              console.error(
+                "Procedure sheet could not be loaded:",
+                proc_url,
+                status
+              );
+              bootbox.alert(
+                "The study setup could not be loaded. Please refresh this page to try again. Your saved progress has not been cleared."
+              );
+            }
+          });
+        }
+
+        load_procedure(0);
         var stim_url = "../User/Projects/" + Project.get_vars.location + "/" + stim_sheet_name;
         $.get(stim_url, function (stim_sheet_content) {
           project_json.parsed_stim = [null, null].concat(Collector.PapaParsed(stim_sheet_content));
