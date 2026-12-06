@@ -774,6 +774,40 @@ html.jans-pwa-theme #survey_container.jans-demographics #proceed_button {
       .indexOf(current_survey.toLowerCase()) !== -1
   );
 
+  if (current_survey.toLowerCase() === 'jans_demo.csv') {
+    $('#proceed_button').on('click', function (event) {
+      var ageInput = $('#survey_outline input.age_item[type="number"]');
+      var ageValue = ageInput.val();
+
+      if (!ageInput.length || ageValue === '') {
+        return;
+      }
+
+      var age = Number(ageValue);
+
+      if (age < 18 || age > 110) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.scrollTo({
+          top: Math.max(
+            0,
+            ageInput.closest('td')[0].getBoundingClientRect().top
+              + window.scrollY - 24
+          ),
+          behavior: 'instant'
+        });
+
+        bootbox.alert(
+          age < 18
+            ? 'Sorry, you need to be 18 years or older to take part'
+            : 'Please check your age as the entered value would make you unrealistically old'
+        ).one('hidden.bs.modal', function () {
+          ageInput[0].focus({ preventScroll: true });
+        });
+      }
+    });
+  }
+
   setTimeout(function(){ 
     var word = "{{task_body_text}}";
     $('#word').text(word);

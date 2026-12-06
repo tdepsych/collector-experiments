@@ -841,9 +841,14 @@
   // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
   // Validate on text change
   // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-  $("#participant_emailInput").on("keydown", function(){
+  $("#participant_emailInput").on("input change", function(){
       setTimeout(() => {
           var emailField = $("#participant_emailInput").val();
+          emailField = emailField.replace(
+              /@reading\.student\.ac\.{1,2}uk$/i,
+              "@student.reading.ac.uk"
+          );
+          $("#participant_emailInput").val(emailField);
           console.log(emailField);
           // Check for valid email format and no spaces
           if( /(.+)@(.+){2,}\.(.+){2,}/.test(emailField) && !/\s/.test(emailField) ){
