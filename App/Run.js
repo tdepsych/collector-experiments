@@ -127,7 +127,7 @@ Project = {
         return;
       }
       Project.sona_finishing = true;
-      CollectorSona.allowPhase().done(function () {
+      CollectorSona.check(false).done(function () {
         Project.sona_finishing = false;
         Project.finish_phase(go_to_info, true);
       }).fail(function () {

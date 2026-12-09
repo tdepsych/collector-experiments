@@ -4,7 +4,6 @@ var CollectorSona = (function ($) {
   var endpoint = "";
   var completed = false;
   var pending = null;
-  var accessAllowed = false;
   var allowedUntil = 0;
   var checkedAt = 0;
 
@@ -40,62 +39,117 @@ var CollectorSona = (function ($) {
       overlay = $("<div>", {
         id: "collector_sona_access",
         role: "alertdialog",
-        "aria-modal": "true",
-        "aria-labelledby": "collector_sona_heading"
+        "aria-modal": "true"
       }).css({
         position: "fixed",
         inset: 0,
         zIndex: 2147483647,
         background: "#fff",
         overflowY: "auto",
-        padding: "40px 20px",
-        display: "flex",
         alignItems: "center",
         justifyContent: "center"
       }).appendTo("body");
     }
-    overlay.empty();
-    var card = $("<div>").css({
-      width: "100%",
-      maxWidth: "760px",
-      color: "#222",
-      lineHeight: 1.6,
-      fontSize: "18px"
-    }).appendTo(overlay);
-    $("<h1>", { id: "collector_sona_heading", text: title })
-      .css({ color: "#006599", fontSize: "32px", marginBottom: "24px" })
-      .appendTo(card);
-    $("<p>", { text: message }).appendTo(card);
-    if (retry) {
-      $("<button>", {
-        type: "button",
-        "class": "btn btn-primary",
-        text: "Retry"
-      }).on("click", function () {
-        window.location.reload();
-      }).appendTo(card);
+
+    var offline = project_json.phasetypes && project_json.phasetypes.offline;
+    var useOffline = title === "Your SONA timeslot has closed" &&
+      typeof offline === "string" &&
+      offline.indexOf("{{task_title}}") !== -1 &&
+      offline.indexOf("{{task_body_text}}") !== -1;
+
+    overlay.empty().css({
+      padding: useOffline ? 0 : "40px 20px",
+      display: useOffline ? "block" : "flex"
+    }).attr("aria-label", useOffline ? title : null)
+      .attr("aria-labelledby", useOffline ? null : "collector_sona_heading");
+
+    if (useOffline) {
+      var page = offline
+        .replace(/\{\{task_title\}\}/g, function () {
+          return $("<div>").text(title).html();
+        })
+        .replace(/\{\{task_body_text\}\}/g, function () {
+          return $("<div>").text(message).html();
+        });
+
+      $("<iframe>", {
+        title: title,
+        srcdoc: page
+      }).css({
+        display: "block",
+        width: "100%",
+        height: "100%",
+        border: 0
+      }).appendTo(overlay);
+    } else {
+      var card = $("<div>").css({
+        width: "100%",
+        maxWidth: "760px",
+        color: "#222",
+        lineHeight: 1.6,
+        fontSize: "18px"
+      }).appendTo(overlay);
+
+      $("<h1>", { id: "collector_sona_heading", text: title })
+        .css({ color: "#006599", fontSize: "32px", marginBottom: "24px" })
+        .appendTo(card);
+      $("<p>", { text: message }).appendTo(card);
+
+      if (retry) {
+        $("<button>", {
+          type: "button",
+          "class": "btn btn-primary",
+          text: "Retry"
+        }).on("click", function () {
+          window.location.reload();
+        }).appendTo(card);
+      }
     }
+
     overlay.attr("tabindex", "-1").trigger("focus");
   }
 
-  function check() {
-    if (!enabled || completed || reachedDebrief(project_json)) {
-      completed = completed || (enabled && reachedDebrief(project_json));
+  function check(force) {
+    if (!enabled) {
       return $.Deferred().resolve().promise();
     }
+    completed = completed || reachedDebrief(project_json);
+    if (completed) {
+      return $.Deferred().resolve().promise();
+    }
+
+    if (force === false) {
+      var procedure = project_json.parsed_proc || [];
+      var nextPhase = procedure[Number(project_json.phase_no) + 1];
+      var beforeDebrief = nextPhase &&
+        String(nextPhase.phasetype).toLowerCase() === "jans_debrief";
+      var now = performance.now();
+
+      if (!beforeDebrief && now < allowedUntil) {
+        if (now - checkedAt >= 60000) {
+          check();
+        }
+        return $.Deferred().resolve().promise();
+      }
+    }
+
     if (pending) {
       return pending;
     }
     var deferred = $.Deferred();
-    pending = deferred.promise();
-    var promise = pending;
+    var promise = deferred.promise();
+    pending = promise;
 
     function deny(title, message, retry) {
-      accessAllowed = false;
       allowedUntil = 0;
       pending = null;
       showMessage(title, message, retry);
       deferred.reject();
+    }
+
+    function unavailable() {
+      deny("Your SONA timeslot could not be checked",
+        "Please check your internet connection and try again. Your saved progress has been kept.", true);
     }
 
     if (!/^[0-9]{1,32}$/.test(surveyId)) {
@@ -124,8 +178,7 @@ var CollectorSona = (function ($) {
           result.status !== (!result.recognised ? "unknown" :
             (result.allowed ? "open" : "expired")) ||
           (!result.recognised && !result.allowed)) {
-        deny("Your SONA timeslot could not be checked",
-          "Please check your internet connection and try again. Your saved progress has been kept.", true);
+        unavailable();
         return;
       }
       if (!result.allowed) {
@@ -133,6 +186,7 @@ var CollectorSona = (function ($) {
           "Unfortunately, your SONA timeslot has now closed and is no longer accepting data. You are therefore unable to continue this study. If you believe this is an error, please contact the researcher.", false);
         return;
       }
+
       var measuredAt = performance.now();
       var remaining = Infinity;
 
@@ -141,8 +195,7 @@ var CollectorSona = (function ($) {
         var serverNow = Date.parse(result.server_now_utc);
 
         if (!Number.isFinite(deadline) || !Number.isFinite(serverNow)) {
-          deny("Your SONA timeslot could not be checked",
-            "Please check your internet connection and try again. Your saved progress has been kept.", true);
+          unavailable();
           return;
         }
 
@@ -150,43 +203,14 @@ var CollectorSona = (function ($) {
           deadline - serverNow - (measuredAt - requestStarted) - 1000);
       }
 
-      accessAllowed = true;
       allowedUntil = measuredAt + remaining;
       checkedAt = measuredAt;
       pending = null;
       $("#collector_sona_access").remove();
       deferred.resolve();
-    }).fail(function () {
-      deny("Your SONA timeslot could not be checked",
-        "Please check your internet connection and try again. Your saved progress has been kept.", true);
-    });
+    }).fail(unavailable);
+
     return promise;
-  }
-
-  function allowPhase() {
-    if (!enabled || completed || reachedDebrief(project_json)) {
-      return check();
-    }
-
-    var procedure = project_json.parsed_proc || [];
-    var nextPhase = procedure[Number(project_json.phase_no) + 1];
-
-    if (nextPhase &&
-        String(nextPhase.phasetype).toLowerCase() === "jans_debrief") {
-      return check();
-    }
-
-    var now = performance.now();
-
-    if (accessAllowed && now < allowedUntil) {
-      if (now - checkedAt >= 60000) {
-        check();
-      }
-
-      return $.Deferred().resolve().promise();
-    }
-
-    return check();
   }
 
   function start() {
@@ -222,7 +246,6 @@ var CollectorSona = (function ($) {
   return {
     start: start,
     check: check,
-    allowPhase: allowPhase,
     restart: function () {
       completed = false;
       return check();
