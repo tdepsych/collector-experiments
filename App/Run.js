@@ -79,6 +79,7 @@ Project = {
     "insert_start",
     "insert_end_checks",
     "shuffle_start_exp",
+    "check_sona_access",
     "resume_checkpoint", // {CGD} This is part of my attempt to get Collector to be able to resume
     "buffer_phases",
     "process_welcome",
@@ -120,7 +121,20 @@ Project = {
       return "server";
     }
   },
-  finish_phase: function (go_to_info) {
+  finish_phase: function (go_to_info, sona_checked) {
+    if (sona_checked !== true) {
+      if (Project.sona_finishing) {
+        return;
+      }
+      Project.sona_finishing = true;
+      CollectorSona.check().done(function () {
+        Project.sona_finishing = false;
+        Project.finish_phase(go_to_info, true);
+      }).fail(function () {
+        Project.sona_finishing = false;
+      });
+      return;
+    }
     const highestId = window.setTimeout(() => {
       for (let i = highestId; i >= 0; i--) {
         window.clearInterval(i);
@@ -978,7 +992,8 @@ function resume_checkpoint() {
 
   const sameStudy =
     checkpoint.location === Project.get_vars.location &&
-    checkpoint.condition_name === Project.get_vars.name;
+    checkpoint.condition_name === Project.get_vars.name &&
+    (!checkpoint.sona_id || checkpoint.sona_id === Project.get_vars.sona);
 
   if (!sameStudy) {
     Project.activate_pipe();
@@ -994,11 +1009,13 @@ function resume_checkpoint() {
         label: "Restart",
         className: "btn-outline-danger",
         callback: function () {
-          window.localStorage.removeItem("collector_resume");
-          window.localStorage.removeItem("username");
-          window.localStorage.removeItem("completion_code");
-          window.localStorage.removeItem("prehashed_code");
-          Project.activate_pipe();
+          CollectorSona.restart().done(function () {
+            window.localStorage.removeItem("collector_resume");
+            window.localStorage.removeItem("username");
+            window.localStorage.removeItem("completion_code");
+            window.localStorage.removeItem("prehashed_code");
+            Project.activate_pipe();
+          });
         }
       },
       resume: {
@@ -1837,6 +1854,7 @@ function save_resume_checkpoint() {
     version: 1,
     location: Project.get_vars.location,
     condition_name: Project.get_vars.name,
+    sona_id: Project.get_vars.sona || "",
     participant_code: $("#participant_code").val(),
     completion_code: $("#completion_code").val(),
     prehashed_code: $("#prehashed_code").val(),
