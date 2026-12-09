@@ -2103,9 +2103,8 @@ function select_condition() {
     project_json.this_condition.mobile.toLowerCase() === "no" &&
     window.mobilecheck()
   ) {
-    alert(
-      "This experiment will not run on a mobile device. Please complete it on a laptop or desktop (using google chrome if possible)."
-    );
+    alert("This experiment will not run on a mobile device. Please complete it on a laptop or desktop (using google chrome if possible).");
+    CollectorSona.start();
   } else {
     Project.activate_pipe();
   }

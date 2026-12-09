@@ -4,6 +4,7 @@ var CollectorSona = (function ($) {
   var endpoint = "";
   var completed = false;
   var pending = null;
+  var startup = null;
   var allowedUntil = 0;
   var checkedAt = 0;
 
@@ -214,6 +215,9 @@ var CollectorSona = (function ($) {
   }
 
   function start() {
+    if (startup) {
+      return startup;
+    }
     enabled = Project.get_vars.location === "janschewitz" &&
       Project.get_vars.name === "sona" &&
       Project.get_vars.platform !== "preview" &&
@@ -229,7 +233,8 @@ var CollectorSona = (function ($) {
     Project.get_vars.sona = surveyId;
     endpoint = project_json.this_condition.redcap_url;
     completed = reachedDebrief(saved);
-    return check();
+    startup = check();
+    return startup;
   }
 
   $(document).on("visibilitychange.collectorSona", function () {
