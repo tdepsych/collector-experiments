@@ -4,6 +4,9 @@ var CollectorSona = (function ($) {
   var endpoint = "";
   var completed = false;
   var pending = null;
+  var accessAllowed = false;
+  var allowedUntil = 0;
+  var checkedAt = 0;
 
   function matchingCheckpoint() {
     try {
@@ -88,6 +91,8 @@ var CollectorSona = (function ($) {
     var promise = pending;
 
     function deny(title, message, retry) {
+      accessAllowed = false;
+      allowedUntil = 0;
       pending = null;
       showMessage(title, message, retry);
       deferred.reject();
@@ -99,8 +104,7 @@ var CollectorSona = (function ($) {
       return promise;
     }
 
-    showMessage("Checking your SONA timeslot",
-      "Please wait while we check that your timeslot is still open.", false);
+    var requestStarted = performance.now();
 
     $.ajax({
       url: endpoint,
@@ -129,6 +133,26 @@ var CollectorSona = (function ($) {
           "Unfortunately, your SONA timeslot has now closed and is no longer accepting data. You are therefore unable to continue this study. If you believe this is an error, please contact the researcher.", false);
         return;
       }
+      var measuredAt = performance.now();
+      var remaining = Infinity;
+
+      if (result.recognised) {
+        var deadline = Date.parse(result.deadline_utc);
+        var serverNow = Date.parse(result.server_now_utc);
+
+        if (!Number.isFinite(deadline) || !Number.isFinite(serverNow)) {
+          deny("Your SONA timeslot could not be checked",
+            "Please check your internet connection and try again. Your saved progress has been kept.", true);
+          return;
+        }
+
+        remaining = Math.max(0,
+          deadline - serverNow - (measuredAt - requestStarted) - 1000);
+      }
+
+      accessAllowed = true;
+      allowedUntil = measuredAt + remaining;
+      checkedAt = measuredAt;
       pending = null;
       $("#collector_sona_access").remove();
       deferred.resolve();
@@ -137,6 +161,32 @@ var CollectorSona = (function ($) {
         "Please check your internet connection and try again. Your saved progress has been kept.", true);
     });
     return promise;
+  }
+
+  function allowPhase() {
+    if (!enabled || completed || reachedDebrief(project_json)) {
+      return check();
+    }
+
+    var procedure = project_json.parsed_proc || [];
+    var nextPhase = procedure[Number(project_json.phase_no) + 1];
+
+    if (nextPhase &&
+        String(nextPhase.phasetype).toLowerCase() === "jans_debrief") {
+      return check();
+    }
+
+    var now = performance.now();
+
+    if (accessAllowed && now < allowedUntil) {
+      if (now - checkedAt >= 60000) {
+        check();
+      }
+
+      return $.Deferred().resolve().promise();
+    }
+
+    return check();
   }
 
   function start() {
@@ -172,6 +222,7 @@ var CollectorSona = (function ($) {
   return {
     start: start,
     check: check,
+    allowPhase: allowPhase,
     restart: function () {
       completed = false;
       return check();
